@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marc de Krosse — Bandfotografie</title>
+ 
+  <style>
+
+    /* CONTENT WRAPPER FOR THE RIBBON */
+    #content {
+      position: relative;
+    }
+
+    #content img.ribbon {
+      height: 80px;
+      width: 80px;
+      position: absolute;
+      top: -600px;
+      right: 870px;
+      z-index: 10; /* FIX SO RIBBON IS VISIBLE */
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+                  url('17 1.jpg') center/cover no-repeat fixed;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+ 
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      max-width: 480px;
+      margin-bottom: 30px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+ 
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+ 
+    button {
+      padding: 12px 22px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      color: white;
+      transition: background 0.2s;
+    }
+
+    /* FLAG LANGUAGE BUTTON */
+    .language-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 20; /* ENSURES BUTTON IS ON TOP */
+    }
+
+    #langBtn {
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #langBtn img {
+      width: 32px;
+      height: 22px;
+      display: block;
+    }
+
+    #langBtn:hover {
+      background: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+ 
+<body>
+
+  <!-- FLAG LANGUAGE TOGGLE BUTTON -->
+  <div class="language-toggle">
+    <button id="langBtn">
+      <img id="langFlag" src="flag-en.png" alt="English">
+    </button>
+  </div>
+ 
+  <h1 id="title">Marc de Krosse bandfotograaf</h1>
+  <p id="intro">Band- en livefotografie. Bekijk foto's, koop beelden of boek een shoot.</p>
+ 
+  <div class="buttons">
+    <button id="about">Over fotograaf</button>
+    <button id="view">Foto's bekijken</button>
+    <button id="book">Contact</button>
+  </div>  
+ 
+  <script>
+    let lang = "nl"; // start in NL
+ 
+    const nl = {
+      title: "Marc de Krosse bandfotograaf",
+      intro: "Band en livefotografie. Bekijk foto's, koop beelden of boek een shoot.",
+      about: "Over fotograaf",
+      view: "Foto's bekijken",
+      book: "Contact"
+    };
+ 
+    const en = {
+      title: "Marc de Krosse band photographer",
+      intro: "Band and live photography. View photos, buy images or book a shoot.",
+      about: "About photograph",
+      buy: "Buy photos",
+      view: "View gallery",
+      book: "Contact"
+    };
+ 
+    function updateText() {
+      const t = lang === "nl" ? nl : en;
+ 
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("intro").textContent = t.intro;
+      document.getElementById("about").textContent = t.about;
+      document.getElementById("view").textContent = t.view;
+      document.getElementById("book").textContent = t.book;
+
+      // UPDATE FLAG IMAGE
+      document.getElementById("langFlag").src =
+        lang === "nl" ? "flag-en.png" : "nl-vlag.png";
+
+      document.getElementById("langFlag").alt =
+        lang === "nl" ? "English" : "Dutch";
+    }
+ 
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "nl" ? "en" : "nl";
+      updateText();
+    });
+
+  document.getElementById("about").addEventListener("click", () => {
+      window.location.href = "about.html"; // jouw link of pagina
+    
+    });
+    document.getElementById("book").addEventListener("click", () => {
+      window.location.href = "book.html"; // jouw link of pagina
+    
+    });
+    document.getElementById("view").addEventListener("click", () => {
+      window.location.href = "band+foto's bekijken.html"; // jouw link of pagina
+    
+    });
+    document.getElementById("buy").addEventListener("click", () => {
+      window.location.href = "buy.html"; // jouw link of pagina
+    
+    });
+
+
+
+  </script>
+
+  <!-- RIBBON IMAGE FIXED + VISIBLE -->
+  <div id="content">
+    <img src="vera.png.png" class="ribbon" alt="" />
+  </div>
+
+</body>
+</html>

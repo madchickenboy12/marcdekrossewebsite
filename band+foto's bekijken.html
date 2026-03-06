@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotogalerij</title>
+
+<style>
+  #lightbox-caption {
+  margin-top: 20px;
+  font-size: 16px;
+  text-align: center;
+  color: white;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+              url("images/achtergront foto's bekijken.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+h1 { margin-bottom: 20px; }
+
+.buttons {
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 10px 18px;
+  margin: 5px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.band-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.band {
+  width: 220px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.band:hover { transform: scale(1.05); }
+
+.band img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+
+  .gallery img {
+  width: 200px;
+  height: 130px;          
+  object-fit: cover;     
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+
+.lightbox {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.95);
+  justify-content:center;
+  align-items:center;
+  flex-direction: column;
+}
+
+.lightbox img {
+  max-width: 85%;
+  max-height: 85%;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  font-size: 50px;
+  cursor: pointer;
+  color: white;
+}
+
+.prev { left: 30px; }
+.next { right: 30px; }
+
+.close-btn {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+
+.vera-logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.vera-logo img { width: 80px; }
+
+</style>
+</head>
+
+<body>
+
+<div class="vera-logo">
+  <a href="start.html.html">
+    <img src="vera.png.png" alt="Vera Logo">
+  </a>
+</div>
+
+<h1>Foto's bekijken </h1>
+
+<div class="buttons">
+  <button onclick="sortAZ()">Sorteer A → Z</button>
+  <button onclick="sortDate()">Nieuw → Oud</button>
+</div>
+
+<div class="band-container" id="bandContainer"></div>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="lightbox" id="lightbox">
+  <span class="close-btn" onclick="closeLightbox()">✖</span>
+  <span class="nav prev" onclick="changeSlide(-1)">❮</span>
+
+  <img id="lightbox-img">
+  <div id="lightbox-caption"></div>
+
+  <span class="nav next" onclick="changeSlide(1)">❯</span>
+</div>
+
+
+<script>
+
+const bands = [
+  { name: "Grandad <br> 2026-03-10", key: "grandad", date: "2026-03-10", cover: "images/grandad1.jpg" },
+  { name: "Sad Iron / Hammerhawk / Vortex <br> 2000-07-29", key: "sad", date: "2000-07-29", cover: "images/sad1.jpg" },
+  { name: "Grind Over Grunn / The Last Mile / Obtuse / Last Days of Humanity / Inhume <br> 2024-01-18",key: "grind",date: "2024-01-18", cover: "images/grind1.jpg"},
+  { name: "Enslaved <br> 2002-02-16", key: "enslaved", date: "2002-02-16", cover: "images/enslaved6.jpg" },
+  { name: "Barn & Belle <br> 2024-06-06", key: "barn", date: "2024-06-06", cover: "images/barn1.jpg" }
+];
+
+const bandData = {
+  grandad: ["images/grandad1.jpg","images/grandad2.jpg","images/grandad3.jpg","images/grandad4.jpg","images/grandad5.jpg","images/grandad6.jpg","images/grandad7.jpg","images/grandad8.jpg","images/grandad9.jpg","images/grandad10.jpg"],
+  sad: ["images/sad1.jpg","images/sad2.jpg","images/sad3.jpg","images/sad4.jpg","images/sad5.jpg","images/sad6.jpg","images/sad7.jpg"],
+  grind: ["images/grind1.jpg","images/grind2.jpg","images/grind3.jpg","images/grind4.jpg","images/grind5.jpg","images/grind6.jpg","images/grind7.jpg","images/grind8.jpg","images/grind9.jpg","images/grind10.jpg"],
+  enslaved: ["images/enslaved1.jpg","images/enslaved2.jpg","images/enslaved3.jpg","images/enslaved4.jpg","images/enslaved5.jpg","images/enslaved6.jpg","images/enslaved7.jpg","images/enslaved8.jpg","images/enslaved9.jpg"],
+  barn: ["images/barn1.jpg","images/barn2.jpg","images/barn3.jpg","images/barn4.jpg","images/barn5.jpg","images/barn6.jpg","images/barn7.jpg","images/barn8.jpg","images/barn9.jpg","images/barn10.jpg","images/barn11.jpg","images/barn12.jpg","images/barn13.jpg","images/barn14.jpg"]
+};
+
+function renderBands() {
+  const container = document.getElementById("bandContainer");
+  container.innerHTML = "";
+  bands.forEach(band => {
+    const div = document.createElement("div");
+    div.className = "band";
+    div.innerHTML = `
+      <img src="${band.cover}">
+      <p>${band.name}</p>
+    `;
+    div.onclick = () => loadBand(band.key);
+    container.appendChild(div);
+  });
+}
+
+function sortAZ() {
+  bands.sort((a,b) => a.name.localeCompare(b.name));
+  renderBands();
+}
+
+function sortDate() {
+  bands.sort((a,b) => new Date(b.date) - new Date(a.date));
+  renderBands();
+}
+
+let currentPhotos = [];
+let currentIndex = 0;
+
+let currentBand = "";
+
+function loadBand(key) {
+  const gallery = document.getElementById("gallery");
+  gallery.innerHTML = "";
+  currentPhotos = bandData[key];
+  currentBand = key;
+
+  currentPhotos.forEach((photo, index) => {
+    const img = document.createElement("img");
+    img.src = photo;
+    img.onclick = () => openLightbox(index);
+    gallery.appendChild(img);
+  });
+}
+
+
+
+function openLightbox(index) {
+  currentIndex = index;
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = currentPhotos[currentIndex];
+
+  const caption = document.getElementById("lightbox-caption");
+
+  if (currentBand === "barn") {
+    caption.innerHTML = `
+      Saturday 6 July - 2024<br>
+      Barn & Belle ©<br>
+      Marc de Krosse
+    `;
+  } 
+  else if (currentBand === "sad") {
+    caption.innerHTML = `
+      Thursday 29 June - 2000<br>
+      Sad Iron + Hammerhawk + Vortex ©<br>
+      Marc de Krosse
+    `;
+  }
+  else if (currentBand === "grind") {
+    caption.innerHTML = `
+      Friday 26 april - 2002<br> Grunn - The Last Mile + Obtuse + Last Days of Humanity + Inhume ©<br>
+Marc de Krosse
+
+    `;
+  }
+   else if (currentBand === "enslaved") {
+    caption.innerHTML = `
+      Wednesday 16 February - 2005<br>
+Enslaved ©<br>
+Marc de Krosse
+    `;
+  }
+  else if (currentBand === "grandad") {
+    caption.innerHTML = `
+      Saturday 14 February - 2026<br>
+Grandad ©<br>
+Marc de Krosse
+    `;
+  }
+  else {
+    caption.innerHTML = "";
+  }
+}
+
+
+
+function changeSlide(direction) {
+  currentIndex += direction;
+  if (currentIndex < 0) currentIndex = currentPhotos.length - 1;
+  if (currentIndex >= currentPhotos.length) currentIndex = 0;
+  document.getElementById("lightbox-img").src = currentPhotos[currentIndex];
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+renderBands();
+
+</script>
+
+</body>
+</html>
+

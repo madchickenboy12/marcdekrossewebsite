@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Onze locatie</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Roboto', sans-serif;
+      background-image: url('true-widow-king-woman_18.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #202124;
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    #langBtn {
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #langBtn img {
+      width: 32px;
+      height: 22px;
+      display: block;
+    }
+
+    #langBtn:hover {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 40px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo img {
+      max-width: 160px;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 400;
+      margin-bottom: 30px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 12px;
+      margin-bottom: 40px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    input, textarea {
+      padding: 12px 14px;
+      font-size: 14px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button[type="submit"] {
+      margin-top: 10px;
+      background-color: #1a73e8;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 24px;
+      cursor: pointer;
+      width: fit-content;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LANGUAGE TOGGLE -->
+  <div class="lang-switch">
+    <button id="langBtn">
+      <img id="langFlag" src="flag-en.png" alt="English">
+    </button>
+  </div>
+
+  <div class="container">
+
+    <div class="logo">
+     <a href="start.html.html">
+       <img src="vera.png.png" alt="Vera logo">
+     </a>
+    </div>
+
+
+    <h1 data-nl="Onze locatie" data-en="Our location">Onze locatie</h1>
+
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2389.0426248185063!2d6.567587377062009!3d53.217084084387025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c9cd56c35dec4f%3A0xee7944f3378cfd6b!2sOosterstraat%2044%2C%209711%20NV%20Groningen!5e0!3m2!1snl!2snl!4v1769157441517!5m2!1snl!2snl"
+      loading="lazy"
+      allowfullscreen>
+    </iframe>
+
+    <form id="contact-form">
+      <label data-nl="Volledige naam" data-en="Full name">Volledige naam</label>
+      <input type="text"
+        data-nl-placeholder="Bijv. Marc de Krosse"
+        data-en-placeholder="E.g. John Doe"
+        placeholder="Bijv. Marc de Krosse"
+        required>
+
+      <label data-nl="E-mailadres" data-en="Email address">E-mailadres</label>
+      <input type="email"
+        data-nl-placeholder="naam@email.nl"
+        data-en-placeholder="name@email.com"
+        placeholder="naam@email.nl"
+        required>
+
+      <label data-nl="Bericht" data-en="Message">Bericht</label>
+      <textarea
+        data-nl-placeholder="Vertel ons wat je zoekt…"
+        data-en-placeholder="Tell us what you are looking for…"
+        placeholder="Vertel ons wat je zoekt…"
+        required></textarea>
+
+      <button type="submit" data-nl="Versturen" data-en="Send">Versturen</button>
+    </form>
+
+  </div>
+
+  <script>
+    let lang = "nl"; // standaard NL
+
+    function setLanguage(lang) {
+      document.querySelectorAll('[data-nl]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+
+      document.querySelectorAll('[data-nl-placeholder]').forEach(el => {
+        el.placeholder = el.getAttribute('data-' + lang + '-placeholder');
+      });
+
+      const flag = document.getElementById('langFlag');
+      if (lang === "nl") {
+        flag.src = "flag-en.png";
+        flag.alt = "English";
+      } else {
+        flag.src = "nl-vlag.png";
+        flag.alt = "Dutch";
+      }
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === "nl" ? "en" : "nl";
+      setLanguage(lang);
+    });
+  </script>
+
+</body>
+</html>

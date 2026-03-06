@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Over — Marc de Krosse</title>
+ 
+  <style>
+    /* reuse homepage styles */
+    #content { position: relative; }
+    #content img.ribbon { height: 80px; width: 80px; position: absolute; top: -600px; right: 870px; z-index: 10; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+                  url('17 1.jpg') center/cover no-repeat fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { font-size: 36px; margin-bottom: 10px; }
+    p { max-width: 720px; margin-bottom: 18px; font-size: 18px; line-height: 1.6; }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+    button { padding: 12px 22px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; font-size: 16px; cursor: pointer; color: white; transition: background 0.2s; }
+    .language-toggle { position: absolute; top: 20px; right: 20px; z-index: 20; }
+    #langBtn { background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.3); padding: 6px; border-radius: 6px; cursor: pointer; }
+    #langBtn img { width: 32px; height: 22px; display: block; }
+    #langBtn:hover { background: rgba(255,255,255,0.4); }
+    /* small wrapper to keep content centered on taller pages */
+    .card { background: rgba(0,0,0,0.35); padding: 28px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+  </style>
+</head>
+<body>
+ 
+  <div class="language-toggle">
+    <button id="langBtn">
+      <img id="langFlag" src="flag-en.png" alt="English">
+    </button>
+  </div>
+ 
+  <div class="card">
+    <h1 id="title">Over Marc de Krosse</h1>
+    <p id="intro">Marc is gespecialiseerd in band- en livefotografie. Met jaren ervaring legt hij dynamische optredens en intieme backstage-momenten vast. Zijn stijl combineert contrastrijke zwart-witfoto's met sfeervolle kleurenbeelden zodat elk optreden zijn eigen verhaal vertelt.</p>
+ 
+    <p id="bio">Marc begon als concertliefhebber en pakte zijn eerste camera op tijdens lokale optredens. Sindsdien werkte hij met verschillende bands en podia, verzorgde promo-shoots en documenteerde tournees. Hij biedt portfolio-shoots, live-reportages en prints te koop.</p>
+ 
+    <div class="buttons">
+      <button id="home">Home</button>
+      <button id="view">foto's bekijken</button>
+      <button id="book">Contact</button>
+    </div>
+  </div>
+ 
+  <script>
+    let lang = "nl";
+ 
+    const nl = {
+      title: "Over Marc de Krosse",
+      intro: "Marc is gespecialiseerd in band- en livefotografie. Met jaren ervaring legt hij dynamische optredens en intieme backstage-momenten vast.",
+      bio: "Marc begon als concertliefhebber en pakte zijn eerste camera op tijdens lokale optredens. Sindsdien werkte hij met verschillende bands en podia, verzorgde promo-shoots en documenteerde tournees. Hij biedt portfolio-shoots, live-reportages en prints te koop.",
+      home: "Home",
+      view: "foto's bekijken",
+      book: "Contact"
+    };
+ 
+    const en = {
+      title: "About Marc de Krosse",
+      intro: "Marc specialises in band and live photography. With years of experience he captures dynamic performances and intimate backstage moments.",
+      bio: "Marc started out as a concert fan and picked up his first camera at local shows. Since then he has worked with bands and venues, shot promos and documented tours. He offers portfolio shoots, live reportage and prints for sale.",
+      home: "Home",
+      view: "viewgallery",
+      book: "Contact"
+    };
+ 
+    function updateText() {
+      const t = lang === "nl" ? nl : en;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("intro").textContent = t.intro;
+      document.getElementById("bio").textContent = t.bio;
+      document.getElementById("home").textContent = t.home;
+      document.getElementById("view").textContent = t.view;
+      document.getElementById("book").textContent = t.book;
+ 
+      document.getElementById("langFlag").src = lang === "nl" ? "flag-en.png" : "nl-vlag.png";
+      document.getElementById("langFlag").alt = lang === "nl" ? "English" : "Dutch";
+    }
+ 
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "nl" ? "en" : "nl";
+      updateText();
+    });
+ 
+    document.getElementById("home").addEventListener("click", () => { window.location.href = "start.html.html"; });
+    document.getElementById("book").addEventListener("click", () => { window.location.href = "book.html"; });
+    document.getElementById("view").addEventListener("click", () => { window.location.href = "band+foto's bekijken.html"; });
+ 
+    updateText();
+  </script>
+ 
+  <div id="content">
+    <img src="vera.png.png" class="ribbon" alt="" />
+  </div>
+ 
+</body>
+</html>
